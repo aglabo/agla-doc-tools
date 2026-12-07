@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.3.1] - 2026-12-07
+
+### Security
+
+- Update dependencies and override glob, minimatch, and katex to newer major versions.
+
+### Features
+
+- Add a Betterleaks runner (`runners/run-betterleaks.sh`) and the actions-lock CI.
+- Add a jactionlint configuration file (`configs/jactionlint.yaml`).
+  Rule severities and a ref-pin policy for `aglabo/ci-platform` are set.
+
+### Configuration
+
+- Update lint configs, Git hooks, and CI workflows.
+- Normalize file header and license comments across configs, `bin` scripts, and `.cmd` wrappers.
+- Switch `bin` script shebangs from `sh` to `bash`.
+- Add project-specific allow rules for the `bin` directory to `.gitignore`.
+- Add a file header to `pnpm-workspace.yaml` and normalize the textlint, remark, and cspell headers.
+
+### Dependencies
+
+- Upgrade the package manager to pnpm 12.26.0.
+
 ## [0.3.0] - 2026-10-19
 
 ### Features
