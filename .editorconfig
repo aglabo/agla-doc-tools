@@ -28,7 +28,7 @@ ignore = true
 [**/.tools/*]
 ignore = true
 
-[.local/*]
+[**/.local/*]
 ignore = true
 
 [**/*.spec.sh]
