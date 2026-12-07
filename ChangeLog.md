@@ -9,12 +9,13 @@
 ### Features
 
 - Add a Betterleaks runner (`runners/run-betterleaks.sh`) and the actions-lock CI.
-- Add a jactionlint configuration file (`configs/jactionlint.yaml`) with rule severities and a ref-pin policy for `aglabo/ci-platform`.
+- Add a jactionlint configuration file (`configs/jactionlint.yaml`).
+  Rule severities and a ref-pin policy for `aglabo/ci-platform` are set.
 
 ### Configuration
 
 - Update lint configs, Git hooks, and CI workflows.
-- Normalize file header and license comments (copyright and MIT notices) across configs, `bin` scripts, and `.cmd` wrappers.
+- Normalize file header and license comments across configs, `bin` scripts, and `.cmd` wrappers.
 - Switch `bin` script shebangs from `sh` to `bash`.
 - Add project-specific allow rules for the `bin` directory to `.gitignore`.
 - Add a file header to `pnpm-workspace.yaml` and normalize the textlint, remark, and cspell headers.

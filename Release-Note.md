@@ -17,11 +17,13 @@ A security and maintenance release. No breaking changes.
 
 ### Highlights
 
-- Security: dependencies updated; `glob`, `minimatch`, and `katex` overridden to newer majors (`pnpm audit` reports no known vulnerabilities)
+- Security: dependencies updated; `glob`, `minimatch`, and `katex` overridden to newer majors
+  - `pnpm audit` reports no known vulnerabilities
 - New `runners/run-betterleaks.sh` for secret scanning
 - Updated lint configs, Git hooks, and CI workflows (adds actions-lock)
 - New jactionlint config `configs/jactionlint.yaml`
-  - Rule severities are set (e.g. `missing-timeout` warn, `require-shell` error, `max-run-lines` warn with max 120)
+  - Rule severities are set (e.g. `missing-timeout` warn, `require-shell` error)
+  - `max-run-lines` warns with max 120
   - `unpinned-uses` warns, with a ref-pin policy for `aglabo/ci-platform`
 - File header and license comments normalized
   - Copyright and MIT license notices unified across configs, `bin/` scripts, and `.cmd` wrappers
