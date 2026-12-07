@@ -18,6 +18,7 @@
   "type": "module",
   "scripts": {
     "prepare": "bash ./scripts/setup-dev-env.sh",
+    "clean:dist": "rimraf .tools",
     "scan:secrets": "concurrently --raw --group \"bash runners/run-betterleaks.sh\" \"secretlint\"",
     "check:dprint": "dprint check --list-different",
     "check:dprint:diff": "dprint check",
@@ -30,14 +31,14 @@
     "lint:markdown": "cross-env MSYS='NOGLOB' bash runners/run-markdownlint.sh "
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.9",
+    "@hono/node-server": "^2.1.11",
     "@proofdict/textlint-rule-proofdict": "^3.1.2",
-    "@textlint-ja/textlint-rule-morpheme-match": "^2.0.0",
+    "@textlint-ja/textlint-rule-morpheme-match": "^2.0.1",
     "@textlint-ja/textlint-rule-no-synonyms": "^1.3.0",
-    "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.0",
-    "cspell": "^10.5.2",
+    "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.2",
+    "cspell": "^10.7.0",
     "markdown-it": "^14.3.1",
-    "markdownlint-cli2": "^0.24.1",
+    "markdownlint-cli2": "^0.24.2",
     "remark-cli": "^12.0.1",
     "remark-lint": "^10.0.1",
     "remark-mdx": "^3.1.1",
@@ -47,16 +48,16 @@
     "textlint-filter-rule-comments": "^1.3.0",
     "textlint-plugin-mdx": "^1.1.0",
     "textlint-rule-common-misspellings": "^1.0.1",
-    "textlint-rule-ja-no-orthographic-variants": "^2.0.0",
+    "textlint-rule-ja-no-orthographic-variants": "^2.0.3",
     "textlint-rule-no-mixed-zenkaku-and-hankaku-alphabet": "^1.0.1",
     "textlint-rule-preset-ja-spacing": "^3.1.0",
-    "textlint-rule-preset-ja-technical-writing": "^12.0.2",
+    "textlint-rule-preset-ja-technical-writing": "^12.1.0",
     "textlint-rule-prh": "^6.1.1"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "^21.2.4"
+    "@commitlint/config-conventional": "^21.3.0"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=24",
     "pnpm": ">=12"
