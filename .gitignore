@@ -19,6 +19,11 @@
 !**/LICENSE*
 !**/CONTRIBUTING*
 
+# Allow version up documents
+!**/CHANGELOG*
+!**/Release-Note*
+
+
 # Allow .github directories
 !.github/
 !.github/**
@@ -26,22 +31,23 @@
 # Allow editorconfig
 !**/.editorconfig
 
-# Allow settings
-!**/settings.json
-
-
 ## Root configs
+# allow on ext
+!*.json
+!*.jsonc
+!*.yaml
+!*.yml
+!*rc
+!*spec
+
+# allow pnpm packages
 !**/package.json
 !**/pnpm-lock.yaml
-!**/renovate.json
-!**/lefthook.yml
-!**/dprint.jsonc
-!**/.shellspec
-!**/.mcp.json
-!**/CHANGELOG.*
-!**/Release-Note.*
 
-## Project directories
+# allow shell settings
+!**/.shellspec
+
+## Project general directories, configs, scripts
 # config files
 !configs/
 !configs/**
@@ -53,10 +59,14 @@
 !configs/**/*.js
 !configs/**/*.mjs
 
-# runners & scripts
+## Scripts
+# runners (for pnpm scripts)
 !/runners
 !/runners/**
 !/runners/**/*.sh
+!/runners/**/*.ts
+
+# scripts (develop environment, ...)
 !/scripts
 !/scripts/**
 !/scripts/**/*.sh
@@ -70,20 +80,15 @@
 
 
 ## AI Agents
-# General
+# AI Agents general
 !**/AGENT.md
-
-# claude code
 !**/CLAUDE*.md
 
 # allowlist details: .claude/.gitignore
 !.claude/
-!.claude/agents/
-!.claude/agents/**
-!.claude/rules/
-!.claude/rules/**
-!.claude/commands/
-!.claude/commands/**
+!.claude/**/
+!.claude/**/*.md
+!.claude/**/*.sh
 
 ##  Editor
 #   VSCode
@@ -93,10 +98,11 @@
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/*.code-snippets
+
+# cspell settings, dictionaries
 !.vscode/cspell*
-!.vscode/cspell*/**
-
-
+!.vscode/cspell*/**/
+!.vscode/cspell*/**/*.dic
 
 
 ## -------------------------------------------------------------
@@ -105,6 +111,17 @@
 !bin/**
 !bin/**/*.
 !bin/**/*.cmd
+
+## ---------------------------------------------------------------
+##   Allow settings/ignore
+
+# Allow settings
+!**/settings.json
+**/*.local.*
+
+# allow all gitignore
+!**/.gitignore
+!**/*ignore
 
 
 ## -------------------------------------------------------------
@@ -160,4 +177,6 @@ thumbs.db
 
 #   node
 **/node_modules/
+**/dist/
 **/.pnpm-store/
+
