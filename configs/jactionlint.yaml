@@ -1,5 +1,5 @@
-# src: ./configs/jactionlint.yaml
-# @(#) : jactionlint configuration file
+# src: global-configs/jactionlint.yaml
+# @(#) : jactionlint configuration
 #
 # Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 #
@@ -12,18 +12,25 @@
 profile: default
 
 # Online
-online: true # for CI
+online: false
 
-# Set the level of a rule by its ID: "error" (fails the run), "warn", "info" or
-# "off". A rule with options takes a mapping.
+# Rules
 rules:
-  missing-timeout: warn # lower the level of a rule the profile enables
+  missing-timeout: warn
   require-shell: error
+
+  # Pin external actions through actions.lock.
+  # Allow refs for internally managed reusable workflows.
   unpinned-uses:
-    level: warn
+    level: error
     policies:
-      # first-party reusable workflows: tag pin is OK (not coverable by actions.lock)
-      aglabo/ci-platform: ref-pin
+      "*": hash-pin
+      "aglabo/ci-platform/.github/workflows": ref-pin
+
+  # Validate actions.lock consistency.
+  actions-lock: error
+
+  # Keep inline scripts small and maintainable.
   max-run-lines:
     level: warn
-    max: 120
+    max: 100
